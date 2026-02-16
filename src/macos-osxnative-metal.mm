@@ -7,6 +7,7 @@
 #import <Carbon/Carbon.h>
 
 #include "imgui.h"
+
 #include "backends/imgui_impl_metal.h"
 
 #include <iostream>
@@ -250,7 +251,8 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     auto vp = ImGui::GetMainViewport();
     vp->PlatformHandleRaw = self;
 
-    io.SetPlatformImeDataFn = [](ImGuiViewport* viewport, ImGuiPlatformImeData* data) -> void
+    // io.SetPlatformImeDataFn = [](ImGuiViewport* viewport, ImGuiPlatformImeData* data) -> void
+    ImGui::GetPlatformIO().Platform_SetImeDataFn = [](ImGuiContext* ctx, ImGuiViewport* viewport, ImGuiPlatformImeData* data) -> void
     {
         auto view = (icsMetal*)viewport->PlatformHandleRaw;
         
@@ -495,10 +497,10 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     unsigned short key_code = [event keyCode];
     NSEventModifierFlags modifier_flags = [event modifierFlags];
 
-    io.AddKeyEvent(ImGuiKey_ModShift, (modifier_flags & NSEventModifierFlagShift)   != 0);
-    io.AddKeyEvent(ImGuiKey_ModCtrl,  (modifier_flags & NSEventModifierFlagControl) != 0);
-    io.AddKeyEvent(ImGuiKey_ModAlt,   (modifier_flags & NSEventModifierFlagOption)  != 0);
-    io.AddKeyEvent(ImGuiKey_ModSuper, (modifier_flags & NSEventModifierFlagCommand) != 0);
+    io.AddKeyEvent(ImGuiMod_Shift, (modifier_flags & NSEventModifierFlagShift)   != 0);
+    io.AddKeyEvent(ImGuiMod_Ctrl,  (modifier_flags & NSEventModifierFlagControl) != 0);
+    io.AddKeyEvent(ImGuiMod_Alt,   (modifier_flags & NSEventModifierFlagOption)  != 0);
+    io.AddKeyEvent(ImGuiMod_Super, (modifier_flags & NSEventModifierFlagCommand) != 0);
 
     ImGuiKey key = ImGui_ImplOSX_KeyCodeToImGuiKey(key_code);
     if (key != ImGuiKey_None)
