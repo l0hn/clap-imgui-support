@@ -103,14 +103,14 @@ static ImGuiKey ImGui_ImplOSX_KeyCodeToImGuiKey(int key_code)
         case kVK_RightShift: return ImGuiKey_RightShift;
         case kVK_RightOption: return ImGuiKey_RightAlt;
         case kVK_RightCommand: return ImGuiKey_RightSuper;
-//      case kVK_Function: return ImGuiKey_;
-//      case kVK_F17: return ImGuiKey_;
-//      case kVK_VolumeUp: return ImGuiKey_;
-//      case kVK_VolumeDown: return ImGuiKey_;
-//      case kVK_Mute: return ImGuiKey_;
-//      case kVK_F18: return ImGuiKey_;
-//      case kVK_F19: return ImGuiKey_;
-//      case kVK_F20: return ImGuiKey_;
+                               //      case kVK_Function: return ImGuiKey_;
+                               //      case kVK_F17: return ImGuiKey_;
+                               //      case kVK_VolumeUp: return ImGuiKey_;
+                               //      case kVK_VolumeDown: return ImGuiKey_;
+                               //      case kVK_Mute: return ImGuiKey_;
+                               //      case kVK_F18: return ImGuiKey_;
+                               //      case kVK_F19: return ImGuiKey_;
+                               //      case kVK_F20: return ImGuiKey_;
         case kVK_F5: return ImGuiKey_F5;
         case kVK_F6: return ImGuiKey_F6;
         case kVK_F7: return ImGuiKey_F7;
@@ -119,12 +119,12 @@ static ImGuiKey ImGui_ImplOSX_KeyCodeToImGuiKey(int key_code)
         case kVK_F9: return ImGuiKey_F9;
         case kVK_F11: return ImGuiKey_F11;
         case kVK_F13: return ImGuiKey_PrintScreen;
-//      case kVK_F16: return ImGuiKey_;
-//      case kVK_F14: return ImGuiKey_;
+                      //      case kVK_F16: return ImGuiKey_;
+                      //      case kVK_F14: return ImGuiKey_;
         case kVK_F10: return ImGuiKey_F10;
         case 0x6E: return ImGuiKey_Menu;
         case kVK_F12: return ImGuiKey_F12;
-//      case kVK_F15: return ImGuiKey_;
+                      //      case kVK_F15: return ImGuiKey_;
         case kVK_Help: return ImGuiKey_Insert;
         case kVK_Home: return ImGuiKey_Home;
         case kVK_PageUp: return ImGuiKey_PageUp;
@@ -183,9 +183,9 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     self.delegate = self;
     _commandQueue = [self.device newCommandQueue];
     self.trackingRectTag = 0;
-    
- //   self.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-    
+
+    //   self.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+
     _idleTimer = nil;
 
     IMGUI_CHECKVERSION();
@@ -195,25 +195,25 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     //io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
     //io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
     // ImGui::GetIO().ConfigViewportsNoAutoMerge=true;
-    
+
     // Setup Dear ImGui style
     ImGui::StyleColorsDark();
     //ImGui::StyleColorsLight();
 
     // Setup Renderer backend
     ImGui_ImplMetal_Init(self.device);
-    
+
     // Instead of using the OSX backend, we handle all events in the view
     // Gamepad and Cursors are removed for now
-    
+
     //
     io.BackendPlatformUserData = self;
     //io.BackendFlags |= ImGuiBackendFlags_HasMouseCursors;           // We can honor GetMouseCursor() values (optional)
     //io.BackendFlags |= ImGuiBackendFlags_HasSetMousePos;          // We can honor io.WantSetMousePos requests (optional, rarely used)
     io.BackendPlatformName = "imgui-clap-support-osx-native-metal";
-    
+
     // Copyied from igui_impl_osx.mm:
-    
+
     // Note that imgui.cpp also include default OSX clipboard handlers which can be enabled
     // by adding '#define IMGUI_ENABLE_OSX_DEFAULT_CLIPBOARD_FUNCTIONS' in imconfig.h and adding '-framework ApplicationServices' to your linker command-line.
     // Since we are already in ObjC land here, it is easy for us to add a clipboard handler using the NSPasteboard api.
@@ -242,7 +242,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
         strcpy(s_clipboard.Data, string_c);
         return s_clipboard.Data;
     };
-    
+
     // end
 
     // we can't capture self in the lambda because a funciton pointer is expected for SetPlatformImeDataFn
@@ -255,7 +255,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     ImGui::GetPlatformIO().Platform_SetImeDataFn = [](ImGuiContext* ctx, ImGuiViewport* viewport, ImGuiPlatformImeData* data) -> void
     {
         auto view = (icsMetal*)viewport->PlatformHandleRaw;
-        
+
         if (data->WantVisible)
         {
             [view.textInputContext  activate];
@@ -271,12 +271,12 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
 
     // For mouse move class events
     NSTrackingAreaOptions options = (NSTrackingActiveAlways | NSTrackingInVisibleRect |
-                             NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved);
+            NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved);
 
     if (NSTrackingArea *area = [[NSTrackingArea alloc] initWithRect:[self bounds]
-                                                        options:options
-                                                          owner:self
-                                                       userInfo:nil])
+            options:options
+            owner:self
+            userInfo:nil])
     {
         [self addTrackingArea:area];
         [area release];
@@ -291,7 +291,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     CFAbsoluteTime FireTime = CFAbsoluteTimeGetCurrent() + TIMER_INTERVAL;
 
     _idleTimer = CFRunLoopTimerCreate(kCFAllocatorDefault, FireTime, TIMER_INTERVAL, 0, 0,
-                                     timerCallback, &TimerContext);
+            timerCallback, &TimerContext);
 
     if (_idleTimer)
         CFRunLoopAddTimer(CFRunLoopGetMain(), _idleTimer, kCFRunLoopCommonModes);
@@ -352,17 +352,17 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
 
     // mouse cursor support
     // gamepad support
-    
+
     [self updateImePosWithView:view];
-    
+
     ImGui::NewFrame();
-    
+
     ImGuiViewport* viewport = ImGui::GetMainViewport();
     ImGui::SetNextWindowPos(viewport->WorkPos);
     ImGui::SetNextWindowSize(viewport->WorkSize);
-    
+
     self.editor->onRender();
-    
+
     ImGui::End();
 
     ImGui::Render();
@@ -373,7 +373,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     id <MTLRenderCommandEncoder> renderEncoder = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
     [renderEncoder pushDebugGroup:@"Dear ImGui rendering"];
     ImGui_ImplMetal_RenderDrawData(draw_data, commandBuffer, renderEncoder);
-    
+
     [renderEncoder popDebugGroup];
     [renderEncoder endEncoding];
 
@@ -386,6 +386,10 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
 
 - (BOOL)acceptsFirstResponder
 {
+    return YES;
+}
+
+- (BOOL)acceptsFirstMouse:(NSEvent*)event {
     return YES;
 }
 
@@ -482,7 +486,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
 - (void)viewWillMoveToWindow:(NSWindow *)newWindow
 {
     auto oldWindow = self.window;
-    
+
     if (oldWindow && self.trackingRectTag )
     {
         [self removeTrackingRect:self.trackingRectTag];
@@ -520,8 +524,8 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
             case ImGuiKey_LeftAlt:    mask = 0x0020; break;
             case ImGuiKey_RightAlt:   mask = 0x0040; break;
             default:
-                // return io.WantCaptureKeyboard;
-                return;
+                                      // return io.WantCaptureKeyboard;
+                                      return;
         }
 
         NSEventModifierFlags modifier_flags = [event modifierFlags];
@@ -554,7 +558,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
     double wheel_dx = 0.0;
     double wheel_dy = 0.0;
 
-    #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
     if (floor(NSAppKitVersionNumber) > NSAppKitVersionNumber10_6)
     {
         wheel_dx = [event scrollingDeltaX];
@@ -566,7 +570,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
         }
     }
     else
-    #endif // MAC_OS_X_VERSION_MAX_ALLOWED
+#endif // MAC_OS_X_VERSION_MAX_ALLOWED
     {
         wheel_dx = [event deltaX];
         wheel_dy = [event deltaY];
@@ -604,7 +608,7 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
         io.AddKeyEvent(key, event.type == NSEventTypeKeyDown);
         io.SetKeyEventNativeData(key, key_code, -1); // To support legacy indexing (<1.87 user code)
     }
-    
+
     if (!io.WantCaptureKeyboard)
     {
         if (event.type == NSEventTypeKeyDown)
@@ -692,14 +696,14 @@ void timerCallback(CFRunLoopTimerRef timer, void *info)
 
 
 bool imgui_clap_guiCreateWith(imgui_clap_editor *e,
-                              const clap_host_timer_support_t *)
+        const clap_host_timer_support_t *)
 {
     IMGUI_CHECKVERSION();
     e->onGuiCreate();
     return true;
 }
 void imgui_clap_guiDestroyWith(imgui_clap_editor *e,
-                               const clap_host_timer_support_t *)
+        const clap_host_timer_support_t *)
 {
     e->onGuiDestroy();
     auto mwin = (icsMetal *)(e->ctx);
@@ -708,7 +712,7 @@ void imgui_clap_guiDestroyWith(imgui_clap_editor *e,
     e->ctx = nullptr;
 }
 bool imgui_clap_guiSetParentWith_(imgui_clap_editor *ed,
-                                 const clap_window *win)
+        const clap_window *win)
 {
     auto nsv = (NSView *)win->cocoa;
     auto mwin = [[icsMetal alloc] initWithEditor:ed withParent: nsv];
@@ -720,11 +724,11 @@ bool imgui_clap_guiSetParentWith_(imgui_clap_editor *ed,
 }
 
 bool imgui_clap_guiSetParentWith(imgui_clap_editor *ed,
-                                 const clap_window *win)
+        const clap_window *win)
 {
     auto nsv = (NSView *)win->cocoa;
     auto mwin = [[icsMetal alloc] initWithEditor:ed withParent: nsv];
-    
+
     [nsv addSubview:mwin];
     [mwin startTimer];
     ed->ctx = mwin;
